@@ -2,19 +2,12 @@
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { useTimer } from "@/components/CentennialCardsSection/hooks/useTimer";
 import { smoothScrollToSectionWithRetry } from "@/utils/smoothScroll";
 import { forceDeferredRender } from "@/components/performance/DeferredComponent";
 import HeroFeatures from "./HeroFeatures";
-import heroRoute66Shield from '@/assets/hero-route66-shield.png';
+import heroRoute66Shield from '@/assets/hero-route66-shield.webp';
 
 const HeroSection: React.FC = () => {
-  const { timeLeft, mounted } = useTimer();
-  
-  const celebrationsStartDate = new Date('2026-01-03');
-  const now = new Date();
-  const celebrationsStarted = now >= celebrationsStartDate;
-
   const scrollToInteractiveMap = () => {
     forceDeferredRender();
     smoothScrollToSectionWithRetry('interactive-map');
@@ -63,22 +56,10 @@ const HeroSection: React.FC = () => {
               <ArrowRight className="ml-3 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
             </Button>
 
-            <div className="inline-flex items-center gap-2 bg-route66-primary border-2 border-white/20 rounded-sm px-5 py-2 shadow-[2px_2px_0_rgba(0,0,0,0.2)] text-base">
-              <span className="font-bold text-white text-lg">
-                {mounted ? timeLeft.days : '---'}
+            <div className="inline-flex items-center bg-route66-primary border-2 border-white/20 rounded-sm px-3 sm:px-5 py-2 shadow-[2px_2px_0_rgba(0,0,0,0.2)] text-[13px] sm:text-base whitespace-nowrap">
+              <span className="font-bold text-white">
+                Route 66 turned 100 on November 11, 2026
               </span>
-              <span className="text-white/90">
-                days to the Centennial
-              </span>
-              {celebrationsStarted && (
-                <>
-                  <span className="mx-1 text-white/40">•</span>
-                  <span className="inline-block w-2 h-2 bg-amber-400 rounded-full animate-pulse"></span>
-                  <span className="text-amber-400 font-semibold text-sm">
-                    Celebrations underway!
-                  </span>
-                </>
-              )}
             </div>
           </div>
         </div>
@@ -88,6 +69,8 @@ const HeroSection: React.FC = () => {
           <img
             src={heroRoute66Shield}
             alt="Historic Oklahoma Route 66 sign"
+            width={320}
+            height={320}
             className="w-24 md:w-32 lg:w-36 h-auto drop-shadow-[2px_2px_6px_rgba(0,0,0,0.5)]"
             loading="lazy"
           />

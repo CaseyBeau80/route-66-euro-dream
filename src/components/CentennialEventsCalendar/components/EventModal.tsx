@@ -38,7 +38,7 @@ const EventModal: React.FC<EventModalProps> = ({ event, isOpen, onClose }) => {
 
   const stateInfo = stateMetadata[event.state] || { name: event.state, order: 99, color: 'bg-gray-500' };
   const categoryInfo = categoryMetadata[event.category] || { label: 'Event', emoji: '📅' };
-  const countdown = getCountdownText(event.dateDisplay);
+  const countdown = getCountdownText(event.dateStart || event.dateDisplay, event.dateEnd);
 
   const handleGoogleCalendar = () => {
     const url = createGoogleCalendarUrl(event);

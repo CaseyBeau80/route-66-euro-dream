@@ -141,7 +141,7 @@ const StoryMapChapter = ({ chapter, index, totalChapters, children, onInView }: 
                 >
                   <OptimizedImg imageWidth={1200}
                     src={chapter.beforeImage}
-                    alt={chapter.title}
+                    alt={chapter.imageAlt || `Historical photograph for ${chapter.title}`}
                     className="aspect-[3/2] w-full object-cover"
                     loading="lazy"
                   />

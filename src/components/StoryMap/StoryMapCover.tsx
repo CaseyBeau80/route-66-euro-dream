@@ -27,7 +27,7 @@ const StoryMapCover = () => {
           filter: 'brightness(0.3) sepia(0.2) saturate(1.2)',
         }}
       >
-        <OptimizedImg src={coverData.backgroundImage} imageWidth={1200} priority alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <OptimizedImg src={coverData.backgroundImage} imageWidth={1200} priority alt="Mountain peaks rising above a sea of clouds at sunrise" className="absolute inset-0 w-full h-full object-cover" />
       </motion.div>
 
       {/* Film grain overlay */}

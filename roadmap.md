@@ -13,3 +13,7 @@ Verification: 12 new tests passed; desktop/mobile pages and repeat-list caching 
 - [x] Add regression tests, run existing tests, and verify blog, shared planner trip, and homepage photos.
 
 Verification: build OK; 47 tests passed, one existing ItineraryCard “Coming Soon” assertion failed (unchanged). Live blog list/detail and four homepage photos rendered. Created a Chicago-to-St. Louis trip (insert 201 without row return), opened its share link, and confirmed share/view RPC calls with no direct trip GETs or browser exceptions.
+# Dec 26 draft fixes
+- [x] Not-found page with site header; no redirect loop; index-path redirects.
+- [x] Hero badge, footer year, events copy, hardcoded 240, llms.txt.
+- [x] Event "Happening now" through end date; photo counter; storymap canonical/alt; smaller images.

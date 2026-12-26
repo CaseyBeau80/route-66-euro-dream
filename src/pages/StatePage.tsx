@@ -1,7 +1,8 @@
 import { getSocialImageUrl } from '@/lib/optimizedImage';
 import { OptimizedImg } from '@/components/ui/OptimizedImg';
 import React from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
+import NotFound from './NotFound';
 import { Helmet } from 'react-helmet-async';
 import { stateSlugMap } from '@/data/route66States';
 import { useStateData } from '@/hooks/useStateData';
@@ -21,13 +22,22 @@ const CANONICAL_CATEGORIES = [
   { slug: 'native_heritage', label: 'Native American Heritage' },
 ] as const;
 
+// Unknown top-level paths land here; they render the real not-found page in place
+// (no redirect), so there is no /404 -> /:stateSlug loop.
 const StatePage: React.FC = () => {
   const { stateSlug } = useParams<{ stateSlug: string }>();
   const stateInfo = stateSlug ? stateSlugMap.get(stateSlug) : undefined;
 
   if (!stateInfo) {
-    return <Navigate to="/404" replace />;
+    return <NotFound />;
   }
+
+  return <StatePageContent key={stateSlug} stateSlug={stateSlug!} stateInfo={stateInfo} />;
+};
+
+type StateInfo = NonNullable<ReturnType<typeof stateSlugMap.get>>;
+
+const StatePageContent: React.FC<{ stateSlug: string; stateInfo: StateInfo }> = ({ stateSlug, stateInfo }) => {
 
   const { cities, attractions, heroImageUrl, heroAlt, isLoading } = useStateData(stateInfo.abbreviation);
 

@@ -1,4 +1,7 @@
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { forceDeferredRender } from "../components/performance/DeferredComponent";
+import { smoothScrollToSectionWithRetry } from "../utils/smoothScroll";
 import MainLayout from "../components/MainLayout";
 import FadeInSection from "../components/FadeInSection";
 import BackToTopButton from "../components/BackToTopButton";
@@ -15,6 +18,16 @@ import FeaturedStopsTeaser from "../components/HomePageTeasers/FeaturedStopsTeas
 import PhotoWallTeaser from "../components/HomePageTeasers/PhotoWallTeaser";
 
 const Index = () => {
+  const { hash } = useLocation();
+
+  // /map (and any link to /#interactive-map) opens the homepage at the map.
+  useEffect(() => {
+    if (hash === '#interactive-map') {
+      forceDeferredRender();
+      smoothScrollToSectionWithRetry('interactive-map');
+    }
+  }, [hash]);
+
   return (
     <MainLayout>
       <SocialMetaTags 

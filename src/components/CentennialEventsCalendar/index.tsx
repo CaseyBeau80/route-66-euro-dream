@@ -91,8 +91,8 @@ const CentennialEventsCalendar: React.FC = () => {
 
           {/* Pro tip callout */}
           <div className="inline-block bg-blue-50 border border-blue-200 rounded-lg px-4 py-2 text-sm text-blue-800">
-            <strong>💡 Plan ahead!</strong> Book accommodations early for major events like the 
-            April 30 National Kickoff and June Road Fest.
+            <strong>💡 Plan ahead!</strong> Rooms near the big Route 66 events fill up fast, so check
+            what's happening now and coming up below, then book your stay early.
           </div>
         </div>
 

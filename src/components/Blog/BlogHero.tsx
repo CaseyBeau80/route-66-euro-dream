@@ -1,5 +1,5 @@
 import React from 'react';
-import blogLogo from '@/assets/blog-logo.png';
+import blogLogo from '@/assets/blog-logo.webp';
 
 interface BlogHeroProps {
   title?: string;

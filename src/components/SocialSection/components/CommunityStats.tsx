@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { supabase } from '@/lib/supabase';
 import { Card, CardContent } from '@/components/ui/card';
 import { Users, Camera, Trophy, MapPin } from 'lucide-react';
 import { TrailblazerService } from '@/services/trailblazerService';
@@ -40,6 +40,12 @@ const content = {
     todayUploads: "Enviadas hoje"
   }
 };
+const SAFE = ['VERY_UNLIKELY', 'UNLIKELY'];
+// Same approval rule as the gallery (usePhotoRotation).
+export const isApprovedPhoto = (photo: { moderation_result?: any }): boolean => {
+  const m = photo.moderation_result;
+  return !!m && SAFE.includes(m.adult) && SAFE.includes(m.violence) && SAFE.includes(m.racy);
+};
 const CommunityStats: React.FC = () => {
   const [stats, setStats] = useState<StatsData>({
     totalPhotos: 0,
@@ -54,33 +60,24 @@ const CommunityStats: React.FC = () => {
   }, []);
   const fetchCommunityStats = async () => {
     try {
-      // Get total photos count
-      const {
-        count: totalPhotos
-      } = await (supabase as any).from('photo_challenges').select('*', {
-        count: 'exact',
-        head: true
-      }).not('moderation_result', 'is', null);
+      // Count the same approved photos the gallery above displays, read from the
+      // same data source, so the counter can never disagree with the photos shown.
+      const { data: photoRows } = await (supabase as any)
+        .from('photo_challenges')
+        .select('stop_id, created_at, moderation_result')
+        .not('moderation_result', 'is', null);
+      const approved = ((photoRows || []) as any[]).filter(isApprovedPhoto);
+      const totalPhotos = approved.length;
 
       // Get trailblazers count
       const trailblazerLeaderboard = await TrailblazerService.getTrailblazerLeaderboard(1000);
       const totalTrailblazers = trailblazerLeaderboard.length;
 
-      // Get unique locations count
-      const {
-        data: uniqueLocationsData
-      } = await (supabase as any).from('photo_challenges').select('stop_id').not('moderation_result', 'is', null);
-      const uniqueLocations = new Set(uniqueLocationsData?.map(item => item.stop_id) || []).size;
+      const uniqueLocations = new Set(approved.map(item => item.stop_id)).size;
 
-      // Get today's uploads
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      const {
-        count: todayUploads
-      } = await (supabase as any).from('photo_challenges').select('*', {
-        count: 'exact',
-        head: true
-      }).gte('created_at', today.toISOString()).not('moderation_result', 'is', null);
+      const todayUploads = approved.filter(item => new Date(item.created_at) >= today).length;
       setStats({
         totalPhotos: totalPhotos || 0,
         totalTrailblazers,

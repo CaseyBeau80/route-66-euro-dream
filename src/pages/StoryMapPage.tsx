@@ -46,6 +46,8 @@ const StoryMapPage = () => {
           name="description"
           content="An immersive, scroll-driven narrative exploring the history of Route 66 from 1926 to the 2026 Centennial — through eight states, before-and-after photos, and interactive maps."
         />
+        <link rel="canonical" href="https://ramble66.com/storymap" />
+        <meta property="og:url" content="https://ramble66.com/storymap" />
         <meta property="og:title" content="Route 66 StoryMap — 100 Years of the Mother Road" />
         <meta property="og:description" content="Scroll through a century of the Mother Road. Eight states. 2,448 miles. One unforgettable story." />
         <meta property="og:type" content="article" />
@@ -77,6 +79,8 @@ const StoryMapPage = () => {
               {hasBeforeAfter ? (
                 <StoryMapBeforeAfter
                   beforeImage={chapter.beforeImage!}
+                  beforeAlt={chapter.imageAlt ? `Then: ${chapter.imageAlt}` : `Then: historical photograph for ${chapter.title}`}
+                  afterAlt={`Now: present-day street view for ${chapter.title}`}
                   afterImage={buildStreetViewUrl(
                     chapter.streetViewCoords!.lat,
                     chapter.streetViewCoords!.lng
@@ -90,7 +94,7 @@ const StoryMapPage = () => {
                   >
                     <OptimizedImg imageWidth={1200}
                       src={chapter.beforeImage}
-                      alt={chapter.title}
+                      alt={chapter.imageAlt || `Historical photograph for ${chapter.title}`}
                       className="aspect-[3/2] w-full object-cover"
                       loading="lazy"
                     />

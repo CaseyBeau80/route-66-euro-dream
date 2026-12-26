@@ -8,7 +8,7 @@ const ExplorePage = () => {
     <MainLayout>
       <SocialMetaTags
         path="/explore"
-        title="Explore Route 66 — All 240 Attractions & Hidden Gems"
+        title="Explore Route 66 — All Attractions & Hidden Gems"
         description="Browse the complete directory of Route 66 stops. Filter by category, state, or city to discover classic diners, retro motels, roadside oddities, and iconic attractions along the Mother Road."
       />
       <section className="py-12 bg-route66-background">
@@ -17,7 +17,7 @@ const ExplorePage = () => {
             Explore Route 66
           </h1>
           <p className="text-center text-route66-brown/70 font-body max-w-2xl mx-auto mb-8">
-            From Chicago to Santa Monica — 2,448 miles of classic diners, retro motels, roadside oddities, and iconic American landmarks. Browse all 240 stops or filter by category, state, and city.
+            From Chicago to Santa Monica — 2,448 miles of classic diners, retro motels, roadside oddities, and iconic American landmarks. Browse every stop or filter by category, state, and city.
           </p>
         </div>
         <UnifiedRoute66Carousel className="bg-route66-background-section" />

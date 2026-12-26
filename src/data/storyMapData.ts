@@ -9,6 +9,8 @@ export interface StoryMapChapter {
   coordinates: { lat: number; lng: number };
   zoom: number;
   beforeImage?: string;
+  /** Describes what the chapter photo shows */
+  imageAlt?: string;
   streetViewCoords?: { lat: number; lng: number };
   backgroundImage?: string;
   theme: 'dark' | 'light';
@@ -38,6 +40,7 @@ export const storyMapChapters: StoryMapChapter[] = [
     coordinates: { lat: 41.8781, lng: -87.6298 },
     zoom: 6,
     beforeImage: `${SUPABASE_STORAGE_URL}/00_opening_route66_sign.jpg`,
+    imageAlt: 'Black-and-white photo of the Williams, Arizona gateway arch reading “Williams 1881, Gateway to the Grand Canyon”',
     backgroundImage: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=80&auto=format&fit=crop',
     theme: 'dark',
   },
@@ -51,6 +54,7 @@ export const storyMapChapters: StoryMapChapter[] = [
     coordinates: { lat: 35.4676, lng: -97.5164 },
     zoom: 6,
     beforeImage: `${SUPABASE_STORAGE_URL}/04_oklahoma_dust_bowl.jpg`,
+    imageAlt: 'Dust Bowl era photo of travelers stopped on the roadside with a loaded farm truck',
     backgroundImage: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=1920&q=80&auto=format&fit=crop',
     theme: 'light',
   },
@@ -63,6 +67,7 @@ export const storyMapChapters: StoryMapChapter[] = [
     coordinates: { lat: 39.7817, lng: -89.6501 },
     zoom: 7,
     beforeImage: `${SUPABASE_STORAGE_URL}/01_illinois_cozy_dog.jpg`,
+    imageAlt: 'Black-and-white photo of the Cozy Drive In roadside sign in Illinois',
     streetViewCoords: { lat: 39.7817, lng: -89.6501 },
     theme: 'dark',
   },
@@ -75,6 +80,7 @@ export const storyMapChapters: StoryMapChapter[] = [
     coordinates: { lat: 37.6459, lng: -92.6632 },
     zoom: 7,
     beforeImage: `${SUPABASE_STORAGE_URL}/02_missouri_munger_moss.jpg`,
+    imageAlt: 'The Munger Moss Motel neon sign glowing at night in Missouri',
     streetViewCoords: { lat: 37.6459, lng: -92.6632 },
     theme: 'light',
   },
@@ -87,6 +93,7 @@ export const storyMapChapters: StoryMapChapter[] = [
     coordinates: { lat: 37.0245, lng: -94.9235 },
     zoom: 9,
     beforeImage: `${SUPABASE_STORAGE_URL}/03_kansas_rainbow_bridge.jpg`,
+    imageAlt: 'Black-and-white photo of the concrete Rainbow Bridge arching over a creek on Kansas Route 66',
     streetViewCoords: { lat: 37.0245, lng: -94.9235 },
     theme: 'dark',
   },
@@ -99,6 +106,7 @@ export const storyMapChapters: StoryMapChapter[] = [
     coordinates: { lat: 35.4676, lng: -97.5164 },
     zoom: 7,
     beforeImage: `${SUPABASE_STORAGE_URL}/04_oklahoma_dust_bowl.jpg`,
+    imageAlt: 'Dust Bowl era photo of travelers stopped on the roadside with a loaded farm truck',
     streetViewCoords: { lat: 35.4676, lng: -97.5164 },
     theme: 'light',
   },
@@ -111,6 +119,7 @@ export const storyMapChapters: StoryMapChapter[] = [
     coordinates: { lat: 35.1813, lng: -101.9874 },
     zoom: 7,
     beforeImage: `${SUPABASE_STORAGE_URL}/05_texas_cadillac_ranch.jpg`,
+    imageAlt: 'Graffiti-covered cars buried nose-down in a Texas field at Cadillac Ranch',
     streetViewCoords: { lat: 35.1813, lng: -101.9874 },
     theme: 'dark',
   },
@@ -123,6 +132,7 @@ export const storyMapChapters: StoryMapChapter[] = [
     coordinates: { lat: 35.1717, lng: -103.7256 },
     zoom: 7,
     beforeImage: `${SUPABASE_STORAGE_URL}/06_new_mexico_blue_swallow.jpg`,
+    imageAlt: 'A 1950s car parked outside the Blue Swallow Motel and its neon sign in New Mexico',
     streetViewCoords: { lat: 35.1717, lng: -103.7256 },
     theme: 'light',
   },
@@ -135,6 +145,7 @@ export const storyMapChapters: StoryMapChapter[] = [
     coordinates: { lat: 35.3714, lng: -114.1403 },
     zoom: 7,
     beforeImage: `${SUPABASE_STORAGE_URL}/07_arizona_hackberry.jpg`,
+    imageAlt: 'Vintage car and gas pumps in front of the Hackberry General Store in Arizona',
     streetViewCoords: { lat: 35.3714, lng: -114.1403 },
     theme: 'dark',
   },
@@ -147,6 +158,7 @@ export const storyMapChapters: StoryMapChapter[] = [
     coordinates: { lat: 34.0099, lng: -118.4960 },
     zoom: 8,
     beforeImage: `${SUPABASE_STORAGE_URL}/08_california_end_of_trail.jpg`,
+    imageAlt: 'The Santa Monica “66 End of the Trail” sign in California',
     streetViewCoords: { lat: 34.0099, lng: -118.4960 },
     theme: 'light',
   },

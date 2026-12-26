@@ -228,61 +228,49 @@ export const safeParseDate = (dateString: string | null | undefined): Date | nul
 };
 
 /**
- * Get countdown text for an event
+ * Get countdown text for an event.
+ * An event counts as current through its end date (inclusive): once it has
+ * started and until the end date has passed it reads "Happening now".
  */
-export const getCountdownText = (dateStart: string): string => {
-  // Handle undefined/null/empty
-  if (!dateStart) {
-    console.log('[getCountdownText] No dateStart provided');
-    return 'Date TBD';
-  }
-  
-  // Try parsing - log the input for debugging
-  console.log('[getCountdownText] Input:', dateStart, 'Type:', typeof dateStart);
-  
-  let eventDate = safeParseDate(dateStart);
-  
-  // If safeParseDate failed, try a direct Date parse as last resort
-  if (!eventDate) {
-    const directParse = new Date(dateStart);
-    if (!isNaN(directParse.getTime())) {
-      eventDate = directParse;
-      console.log('[getCountdownText] Direct parse succeeded:', eventDate);
-    } else {
-      console.log('[getCountdownText] All parsing failed for:', dateStart);
-      return 'Date TBD';
-    }
-  }
-  
+export const getCountdownText = (dateStart: string, dateEnd?: string | null): string => {
+  if (!dateStart) return 'Date TBD';
+
+  const parse = (value: string): Date | null => {
+    const parsed = safeParseDate(value);
+    if (parsed) return new Date(parsed);
+    const direct = new Date(value);
+    return isNaN(direct.getTime()) ? null : direct;
+  };
+
+  const eventDate = parse(dateStart);
+  if (!eventDate) return 'Date TBD';
+
   const now = new Date();
   now.setHours(0, 0, 0, 0);
   eventDate.setHours(0, 0, 0, 0);
-  
-  const diffTime = eventDate.getTime() - now.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  
-  let result: string;
-  
+
+  const diffDays = Math.ceil((eventDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+
   if (diffDays < 0) {
-    result = 'Past event';
-  } else if (diffDays === 0) {
-    result = 'Today!';
-  } else if (diffDays === 1) {
-    result = 'Tomorrow!';
-  } else if (diffDays <= 7) {
-    result = `In ${diffDays} days`;
-  } else if (diffDays <= 28) {
-    const weeks = Math.ceil(diffDays / 7);
-    result = `In ${weeks} week${weeks > 1 ? 's' : ''}`;
-  } else if (diffDays <= 365) {
-    const months = Math.ceil(diffDays / 30);
-    result = `In ${months} month${months > 1 ? 's' : ''}`;
-  } else {
-    result = `In ${diffDays} days`;
+    const endDate = dateEnd ? parse(dateEnd) : null;
+    if (endDate) {
+      endDate.setHours(0, 0, 0, 0);
+      if (endDate.getTime() >= now.getTime()) return 'Happening now';
+    }
+    return 'Past event';
   }
-  
-  console.log('[getCountdownText] Result:', result, 'diffDays:', diffDays);
-  return result;
+  if (diffDays === 0) return 'Today!';
+  if (diffDays === 1) return 'Tomorrow!';
+  if (diffDays <= 7) return `In ${diffDays} days`;
+  if (diffDays <= 28) {
+    const weeks = Math.ceil(diffDays / 7);
+    return `In ${weeks} week${weeks > 1 ? 's' : ''}`;
+  }
+  if (diffDays <= 365) {
+    const months = Math.ceil(diffDays / 30);
+    return `In ${months} month${months > 1 ? 's' : ''}`;
+  }
+  return `In ${diffDays} days`;
 };
 
 /**
@@ -295,7 +283,7 @@ export const getSmartCountdownText = (event: { dateStart: string; dateEnd?: stri
   const isHappeningNow = event.eventStatus === 'happening_now';
   
   if (!isHappeningNow) {
-    return getCountdownText(event.dateStart || event.dateDisplay);
+    return getCountdownText(event.dateStart || event.dateDisplay, event.dateEnd);
   }
   
   // It's happening now — determine if it's a same-day event or ongoing multi-day

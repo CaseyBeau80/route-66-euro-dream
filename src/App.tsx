@@ -203,6 +203,17 @@ function App() {
                     <LazyStoryMapPage />
                   </Suspense>
                 } />
+                {/* Index paths without their own listing page */}
+                <Route path="/attractions" element={<Navigate to="/explore" replace />} />
+                <Route path="/hidden-gems" element={<Navigate to="/explore" replace />} />
+                <Route path="/native-heritage" element={<Navigate to="/explore" replace />} />
+                <Route path="/native-american-sites" element={<Navigate to="/explore" replace />} />
+                <Route path="/map" element={<Navigate to="/#interactive-map" replace />} />
+                <Route path="/404" element={
+                  <Suspense fallback={<RouteLoadingFallback />}>
+                    <LazyNotFound />
+                  </Suspense>
+                } />
                 {/* STATE PAGES: catch-all for state slugs. */}
                 {/* WARNING: Any new top-level route (e.g., /pricing, /shop) MUST be declared */}
                 {/* ABOVE this line or it will be swallowed and 404'd by StatePage's slug validation. */}

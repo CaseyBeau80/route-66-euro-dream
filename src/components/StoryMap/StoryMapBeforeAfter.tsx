@@ -8,6 +8,8 @@ interface StoryMapBeforeAfterProps {
   afterImage: string;
   beforeLabel?: string;
   afterLabel?: string;
+  beforeAlt?: string;
+  afterAlt?: string;
 }
 
 const StoryMapBeforeAfter = ({
@@ -15,6 +17,8 @@ const StoryMapBeforeAfter = ({
   afterImage,
   beforeLabel = 'Then',
   afterLabel = 'Now',
+  beforeAlt,
+  afterAlt,
 }: StoryMapBeforeAfterProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -34,7 +38,7 @@ const StoryMapBeforeAfter = ({
           <figure slot="first" className="m-0" style={{ margin: 0 }}>
             <OptimizedImg imageWidth={1200}
               src={beforeImage}
-              alt={beforeLabel}
+              alt={beforeAlt || `${beforeLabel}: historical photograph`}
               className="aspect-[3/2] w-full object-cover"
               style={{ filter: 'grayscale(0.85) sepia(0.25) contrast(1.1)' }}
             />
@@ -48,7 +52,7 @@ const StoryMapBeforeAfter = ({
           <figure slot="second" className="m-0" style={{ margin: 0 }}>
             <OptimizedImg imageWidth={1200}
               src={afterImage}
-              alt={afterLabel}
+              alt={afterAlt || `${afterLabel}: present-day view`}
               className="aspect-[3/2] w-full object-cover"
             />
             <figcaption

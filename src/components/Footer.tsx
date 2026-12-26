@@ -40,7 +40,7 @@ const Footer = () => {
               </li>
               <li>
                 <Link to="/explore" className="text-white/70 hover:text-white transition-colors text-sm">
-                  All 240 Stops
+                  All Stops
                 </Link>
               </li>
               <li>
@@ -108,7 +108,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between">
           <div className="text-white/60 text-sm mb-4 md:mb-0">
-            © 2025 Ramble66 | Contact: <a href="mailto:hello@ramble66.com" className="text-white/70 hover:text-white transition-colors">hello@ramble66.com</a>
+            © 2026 Ramble66 | Contact: <a href="mailto:hello@ramble66.com" className="text-white/70 hover:text-white transition-colors">hello@ramble66.com</a>
           </div>
           <div className="flex gap-4">
             <Link to="/privacy" className="text-white/60 text-sm hover:text-white transition-colors">
