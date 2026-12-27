@@ -162,6 +162,9 @@ function App() {
                     <LazyTermsOfServicePage />
                   </Suspense>
                 } />
+                {/* Legacy attraction URLs → canonical slugs (explicit before /attractions/:slug) */}
+                <Route path="/attractions/httpsxbwaphzntaxmdfzfsmvtsupabasecostoragev1objectpublichiddengemsribbon20roadjpg" element={<Navigate to="/attractions/route-66-ribbon-road" replace />} />
+                <Route path="/attractions/blue-dome-tucumcari" element={<Navigate to="/attractions/blue-dome-tulsa" replace />} />
                 <Route path="/attractions/:slug" element={
                   <Suspense fallback={<RouteLoadingFallback />}>
                     <LazyAttractionPage />
