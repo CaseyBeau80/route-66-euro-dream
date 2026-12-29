@@ -132,6 +132,11 @@ function App() {
                     <LazyBlogPage />
                   </Suspense>
                 } />
+                {/* Truncated blog URLs from old X posts -> full post slugs (explicit before /blog/:slug) */}
+                <Route path="/blog/route-66-weekly-events-december-25-202" element={<Navigate to="/blog/route-66-weekly-events-december-25-2026" replace />} />
+                <Route path="/blog/route-66-weekly-events-december-4" element={<Navigate to="/blog/route-66-weekly-events-december-4-2026" replace />} />
+                <Route path="/blog/route-66-weekl" element={<Navigate to="/blog/route-66-weekly-events-november-27-2026" replace />} />
+                <Route path="/blog/route-66-weekly-events-november-6-" element={<Navigate to="/blog/route-66-weekly-events-november-6-2026" replace />} />
                 <Route path="/blog/:slug" element={
                   <Suspense fallback={<RouteLoadingFallback />}>
                     <LazyBlogPostPage />

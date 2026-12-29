@@ -87,6 +87,13 @@ const sitemapPlugin = () => {
 // dist/blog/<slug>/index.html with the post's own og:image / twitter:image /
 // title / description so non-JS social crawlers (Facebook, LinkedIn, iMessage,
 // Slack) see the real featured image instead of the static fallback.
+const BLOG_SLUG_ALIASES: Record<string, string> = {
+  'route-66-weekly-events-december-25-202': 'route-66-weekly-events-december-25-2026',
+  'route-66-weekly-events-december-4': 'route-66-weekly-events-december-4-2026',
+  'route-66-weekl': 'route-66-weekly-events-november-27-2026',
+  'route-66-weekly-events-november-6-': 'route-66-weekly-events-november-6-2026',
+};
+
 const blogPrerenderPlugin = () => {
   let outDir = 'dist';
   return {
@@ -119,6 +126,17 @@ const blogPrerenderPlugin = () => {
           writeFileSync(path.resolve(dir, 'index.html'), html, 'utf8');
           written += 1;
         }
+        let aliasesWritten = 0;
+        for (const [alias, targetSlug] of Object.entries(BLOG_SLUG_ALIASES)) {
+          const targetPost = posts.find((post) => post.slug === targetSlug);
+          if (!targetPost) continue;
+          const html = injectBlogMeta(shell, targetPost);
+          const dir = path.resolve(outDir, 'blog', alias);
+          mkdirSync(dir, { recursive: true });
+          writeFileSync(path.resolve(dir, 'index.html'), html, 'utf8');
+          aliasesWritten += 1;
+        }
+        console.log(`[blog-prerender] Wrote ${aliasesWritten} truncated-alias HTML files under ${path.resolve(outDir, 'blog')}`);
         console.log(`[blog-prerender] Wrote ${written} per-post HTML files under ${path.resolve(outDir, 'blog')}`);
       } catch (err) {
         console.warn('[blog-prerender] Failed:', err);
