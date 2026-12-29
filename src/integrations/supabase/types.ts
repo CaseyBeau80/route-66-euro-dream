@@ -35,6 +35,7 @@ export type Database = {
           updated_at: string | null
           venue: string | null
         }
+        ComputedFields: never
         Insert: {
           category: Database["public"]["Enums"]["event_category"]
           created_at?: string | null
