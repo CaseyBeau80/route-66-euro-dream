@@ -19,7 +19,7 @@ const DriveInHoverCard: React.FC<DriveInHoverCardProps> = ({
 }) => {
   return (
     <Card 
-      className="w-87 border-4 border-red-600 bg-gradient-to-br from-red-50 via-yellow-50 to-orange-100 shadow-2xl overflow-hidden relative"
+      className="pointer-events-auto w-full max-w-[360px] max-h-full flex flex-col overflow-hidden md:w-[350px] md:max-h-[calc(100dvh-6rem)] border-4 border-red-600 bg-gradient-to-br from-red-50 via-yellow-50 to-orange-100 shadow-2xl relative"
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
@@ -42,15 +42,18 @@ const DriveInHoverCard: React.FC<DriveInHoverCardProps> = ({
         </div>
       </div>
 
-      <CardContent className="p-6 pl-10 pr-12">
-        <div className="text-center">
-          <div className="bg-gradient-to-r from-red-700 via-red-600 to-red-700 text-yellow-200 px-4 py-3 rounded-lg shadow-lg mb-4 border-2 border-yellow-400">
-            <div className="flex items-center justify-center gap-3">
-              <span className="text-2xl animate-pulse">🎬</span>
-              <span className="font-bold text-sm uppercase tracking-widest">Drive-In Theater</span>
-              <span className="text-2xl animate-pulse">🍿</span>
-            </div>
+      <div className="shrink-0 px-6 pl-10 pr-12 pt-6">
+        <div className="bg-gradient-to-r from-red-700 via-red-600 to-red-700 text-yellow-200 px-4 py-3 rounded-lg shadow-lg border-2 border-yellow-400">
+          <div className="flex items-center justify-center gap-3">
+            <span className="text-2xl animate-pulse">🎬</span>
+            <span className="font-bold text-sm uppercase tracking-widest">Drive-In Theater</span>
+            <span className="text-2xl animate-pulse">🍿</span>
           </div>
+        </div>
+      </div>
+
+      <CardContent className="p-6 pl-10 pr-12 pt-4 flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
+        <div className="text-center">
           
           <h3 className="font-black text-xl text-red-900 leading-tight uppercase tracking-wide mb-3">
             {gem.title}
@@ -71,22 +74,24 @@ const DriveInHoverCard: React.FC<DriveInHoverCardProps> = ({
             </div>
           )}
           
-          {gem.website && (
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                console.log(`🌐 Clicking drive-in website for ${gem.title}: ${gem.website}`);
-                onWebsiteClick(gem.website!);
-              }}
-              className="bg-gradient-to-r from-red-600 to-red-700 text-yellow-200 px-6 py-3 rounded-lg text-sm font-bold uppercase tracking-wide shadow-lg border-2 border-yellow-400 hover:from-red-700 hover:to-red-800 hover:shadow-xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 w-full pointer-events-auto"
-            >
-              <ExternalLink className="h-4 w-4" />
-              Visit Theater Website
-            </button>
-          )}
         </div>
       </CardContent>
+      {gem.website && (
+        <div className="shrink-0 border-t-2 border-yellow-400 bg-red-50/90 p-4 pl-10 pr-12">
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              console.log(`🌐 Clicking drive-in website for ${gem.title}: ${gem.website}`);
+              onWebsiteClick(gem.website!);
+            }}
+            className="bg-gradient-to-r from-red-600 to-red-700 text-yellow-200 px-6 py-3 rounded-lg text-sm font-bold uppercase tracking-wide shadow-lg border-2 border-yellow-400 hover:from-red-700 hover:to-red-800 hover:shadow-xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 w-full pointer-events-auto"
+          >
+            <ExternalLink className="h-4 w-4" />
+            Visit Theater Website
+          </button>
+        </div>
+      )}
     </Card>
   );
 };

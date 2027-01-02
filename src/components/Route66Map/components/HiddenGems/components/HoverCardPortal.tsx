@@ -38,12 +38,12 @@ const HoverCardPortal: React.FC<HoverCardPortalProps> = ({
 
   const cardContent = (
     <div
-      className="fixed pointer-events-auto z-50 touch-manipulation"
+      className="fixed inset-x-3 top-[76px] bottom-[max(1rem,env(safe-area-inset-bottom))] flex items-center justify-center pointer-events-none touch-manipulation md:right-auto md:bottom-auto md:left-[var(--map-card-left)] md:top-[var(--map-card-top)] md:block md:pointer-events-auto"
       style={{
-        left: `${cardPosition.left}px`,
-        top: `${cardPosition.top}px`,
+        '--map-card-left': `${cardPosition.left}px`,
+        '--map-card-top': `${cardPosition.top}px`,
         zIndex: 45000
-      }}
+      } as React.CSSProperties}
       data-card-id={`hidden-gem-hover-${gem.id}`}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}

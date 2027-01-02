@@ -62,6 +62,8 @@ const AttractionClickableCard: React.FC<AttractionClickableCardProps> = ({
       top = viewport.height - cardHeight - padding;
     }
 
+    top = Math.max(80, Math.min(top, viewport.height - 96));
+
     return { left, top, display: 'block' };
   }, [isVisible, position]);
 
@@ -72,15 +74,15 @@ const AttractionClickableCard: React.FC<AttractionClickableCardProps> = ({
 
   const cardContent = (
     <div
-      className="fixed pointer-events-auto z-50"
+      className="fixed inset-x-3 top-[76px] bottom-[max(1rem,env(safe-area-inset-bottom))] flex items-center justify-center pointer-events-none md:right-auto md:bottom-auto md:left-[var(--map-card-left)] md:top-[var(--map-card-top)] md:block md:pointer-events-auto"
       style={{
-        left: `${cardPosition.left}px`,
-        top: `${cardPosition.top}px`,
+        '--map-card-left': `${cardPosition.left}px`,
+        '--map-card-top': `${cardPosition.top}px`,
         zIndex: 50000
-      }}
+      } as React.CSSProperties}
       data-card-id={cardId}
     >
-      <Card className="w-80 border-2 border-red-600 bg-white shadow-2xl">
+      <Card className="pointer-events-auto w-full max-w-[360px] max-h-full flex flex-col overflow-hidden md:w-80 md:max-h-[calc(100dvh-6rem)] border-2 border-red-600 bg-white shadow-2xl">
         {/* Close button */}
         <button
           onClick={onClose}
@@ -90,7 +92,7 @@ const AttractionClickableCard: React.FC<AttractionClickableCardProps> = ({
         </button>
 
         {/* Header */}
-        <div className="bg-red-600 text-white px-4 py-3">
+        <div className="shrink-0 bg-red-600 text-white px-4 py-3">
           <div className="flex items-center gap-2">
             <Route className="h-5 w-5" />
             <span className="text-sm font-bold">Route 66 Attraction</span>
@@ -100,7 +102,7 @@ const AttractionClickableCard: React.FC<AttractionClickableCardProps> = ({
           </div>
         </div>
         
-        <CardContent className="p-4">
+        <CardContent className="p-4 flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
           {/* Title */}
           <h3 className="font-bold text-xl text-red-900 mb-3">
             {attraction.name.split(',')[0].split(' - ')[0].trim()}
@@ -131,8 +133,11 @@ const AttractionClickableCard: React.FC<AttractionClickableCardProps> = ({
             <strong>Location:</strong> {attraction.latitude.toFixed(4)}, {attraction.longitude.toFixed(4)}
           </div>
 
-          {/* Website button */}
-          {attractionWebsite && (
+        </CardContent>
+
+        {/* Website button */}
+        {attractionWebsite && (
+          <div className="shrink-0 border-t border-red-200 bg-white p-4">
             <button
               onClick={() => openMobileAwareLink(attractionWebsite, attraction.name, {
                 returnUrl: createMobileAwareReturnUrl(),
@@ -145,8 +150,8 @@ const AttractionClickableCard: React.FC<AttractionClickableCardProps> = ({
               <ExternalLink className="h-4 w-4" />
               Visit Website
             </button>
-          )}
-        </CardContent>
+          </div>
+        )}
       </Card>
     </div>
   );

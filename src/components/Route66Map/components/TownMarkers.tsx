@@ -112,12 +112,14 @@ const TownMarkers: React.FC<TownMarkersProps> = ({
       
       {showApiKeyInput && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[10000] p-4">
-          <div className="bg-white rounded-lg max-w-md w-full">
-            <div className="p-4">
+          <div className="bg-white rounded-lg max-w-md w-full max-h-[calc(100dvh-6rem-env(safe-area-inset-bottom))] flex flex-col overflow-hidden">
+            <div className="p-4 flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
               <WeatherApiKeyInput onApiKeySet={handleApiKeySet} />
+            </div>
+            <div className="shrink-0 border-t border-gray-200 p-4">
               <button
                 onClick={() => setShowApiKeyInput(false)}
-                className="mt-3 w-full text-center text-gray-500 hover:text-gray-700 text-sm"
+                className="w-full text-center text-gray-500 hover:text-gray-700 text-sm"
               >
                 Cancel
               </button>

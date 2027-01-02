@@ -46,6 +46,9 @@ export const useDriveInCardPosition = ({
       top = viewport.height - cardHeight - padding - 20;
     }
 
+    // Desktop cards stay below the fixed navigation and within the viewport.
+    top = Math.max(80, Math.min(top, viewport.height - 96));
+
     console.log(`🎬 Drive-in hover card positioning:`, {
       markerPos: position,
       cardPos: { left, top },

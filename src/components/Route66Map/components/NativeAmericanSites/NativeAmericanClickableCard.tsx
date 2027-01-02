@@ -42,16 +42,16 @@ const NativeAmericanClickableCard: React.FC<NativeAmericanClickableCardProps> = 
 
   const cardContent = (
     <div
-      className="fixed pointer-events-auto z-50 touch-manipulation"
+      className="fixed inset-x-3 top-[76px] bottom-[max(1rem,env(safe-area-inset-bottom))] flex items-center justify-center pointer-events-none touch-manipulation md:right-auto md:bottom-auto md:left-[var(--map-card-left)] md:top-[var(--map-card-top)] md:block md:pointer-events-auto"
       style={{
-        left: `${cardPosition.left}px`,
-        top: `${cardPosition.top}px`,
+        '--map-card-left': `${cardPosition.left}px`,
+        '--map-card-top': `${cardPosition.top}px`,
         zIndex: 60000
-      }}
+      } as React.CSSProperties}
       data-card-id={cardId}
     >
       <div 
-        className="w-87 rounded-lg overflow-hidden touch-manipulation border-2 border-amber-700/40 bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 relative shadow-xl"
+        className="pointer-events-auto w-full max-w-[360px] max-h-full flex flex-col overflow-hidden md:w-[350px] md:max-h-[calc(100dvh-6rem)] rounded-lg touch-manipulation border-2 border-amber-700/40 bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 relative shadow-xl"
         style={{ minHeight: '44px' }}
       >
         {/* Close button */}
@@ -68,7 +68,7 @@ const NativeAmericanClickableCard: React.FC<NativeAmericanClickableCardProps> = 
         </button>
 
         {/* Header with earth tones */}
-        <div className="px-6 py-4 bg-gradient-to-r from-amber-700 via-amber-800 to-amber-900 text-white">
+        <div className="shrink-0 px-6 py-4 bg-gradient-to-r from-amber-700 via-amber-800 to-amber-900 text-white">
           <div className="flex items-center justify-between pr-8">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full flex items-center justify-center shadow-sm bg-teal-400/90">
@@ -84,7 +84,7 @@ const NativeAmericanClickableCard: React.FC<NativeAmericanClickableCardProps> = 
           </div>
         </div>
         
-        <div className="p-6">
+        <div className="p-6 flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
           <div className="text-center">
             {/* Site name */}
             <h3 className="font-black text-xl leading-tight uppercase tracking-wide pb-3 mb-3 text-amber-900 border-b-2 border-amber-300">
@@ -134,19 +134,22 @@ const NativeAmericanClickableCard: React.FC<NativeAmericanClickableCardProps> = 
               </p>
             </div>
             
-            {/* Website button */}
-            {site.website && (
-              <button
-                onClick={() => onWebsiteClick(site.website!)}
-                className="px-6 py-3 rounded-lg text-sm font-bold uppercase tracking-wide shadow-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 w-full touch-manipulation bg-gradient-to-r from-amber-600 to-amber-700 text-white border border-amber-800 hover:from-amber-700 hover:to-amber-800 hover:shadow-xl"
-                style={{ minHeight: '44px' }}
-              >
-                <ExternalLink className="h-4 w-4" />
-                Visit Official Site
-              </button>
-            )}
           </div>
         </div>
+
+        {/* Website button */}
+        {site.website && (
+          <div className="shrink-0 border-t border-amber-300 bg-amber-50 p-4">
+            <button
+              onClick={() => onWebsiteClick(site.website!)}
+              className="px-6 py-3 rounded-lg text-sm font-bold uppercase tracking-wide shadow-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 w-full touch-manipulation bg-gradient-to-r from-amber-600 to-amber-700 text-white border border-amber-800 hover:from-amber-700 hover:to-amber-800 hover:shadow-xl"
+              style={{ minHeight: '44px' }}
+            >
+              <ExternalLink className="h-4 w-4" />
+              Visit Official Site
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

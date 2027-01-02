@@ -62,7 +62,7 @@ const DestinationHoverCard: React.FC<DestinationHoverCardProps> = ({ destination
   };
 
   return (
-    <Card className="w-80 max-w-sm shadow-xl border-4 border-black bg-amber-50 max-h-[90vh] overflow-hidden relative">
+    <Card className="pointer-events-auto w-full max-w-[360px] max-h-full flex flex-col overflow-hidden md:w-80 md:max-h-[calc(100dvh-6rem)] shadow-xl border-4 border-black bg-amber-50 relative">
       {/* Close button for mobile */}
       {isMobile && onClose && (
         <button
@@ -73,7 +73,7 @@ const DestinationHoverCard: React.FC<DestinationHoverCardProps> = ({ destination
           <X className="h-4 w-4" />
         </button>
       )}
-      <CardContent className="p-4 overflow-y-auto max-h-[calc(90vh-2rem)]">
+      <CardContent className="p-4 flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
         <div className="space-y-3">
           {/* City, State and Population Header */}
           <div className="text-center py-3 px-4">

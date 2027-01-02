@@ -64,7 +64,7 @@ const DestinationHoverPortal: React.FC<DestinationHoverPortalProps> = ({
 
   // Ensure card doesn't go off-screen with extra safety margins
   adjustedX = Math.max(margin, Math.min(adjustedX, viewportWidth - cardWidth - margin));
-  adjustedY = Math.max(margin, Math.min(adjustedY, viewportHeight - cardHeight - margin));
+  adjustedY = Math.max(80, Math.min(adjustedY, viewportHeight - 96));
 
   console.log(`📍 Adjusted position for ${destination.name}:`, {
     original: position,
@@ -75,16 +75,15 @@ const DestinationHoverPortal: React.FC<DestinationHoverPortalProps> = ({
 
   return createPortal(
     <div
-      className="fixed pointer-events-auto z-[100000] transition-all duration-200"
+      className="fixed inset-x-3 top-[76px] bottom-[max(1rem,env(safe-area-inset-bottom))] flex items-center justify-center pointer-events-none touch-manipulation md:right-auto md:bottom-auto md:left-[var(--map-card-left)] md:top-[var(--map-card-top)] md:block md:pointer-events-auto transition-all duration-200"
       style={{
-        left: `${adjustedX}px`,
-        top: `${adjustedY}px`,
+        '--map-card-left': `${adjustedX}px`,
+        '--map-card-top': `${adjustedY}px`,
+        zIndex: 100000,
         opacity: isVisible ? 1 : 0,
         transform: 'translateZ(0)',
-        willChange: 'opacity, transform',
-        maxHeight: '90vh',
-        overflow: 'visible'
-      }}
+        willChange: 'opacity, transform'
+      } as React.CSSProperties}
       onMouseEnter={() => {
         console.log(`🏛️ Mouse entered hover card for ${destination.name}`);
         onMouseEnter?.();

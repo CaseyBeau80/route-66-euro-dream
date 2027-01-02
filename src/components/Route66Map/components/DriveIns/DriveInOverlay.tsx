@@ -22,7 +22,7 @@ const DriveInOverlay: React.FC<DriveInOverlayProps> = ({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <Card className="max-w-lg w-full border-4 border-amber-600 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-100 shadow-2xl relative">
+      <Card className="max-w-lg w-full max-h-[calc(100dvh-6rem-env(safe-area-inset-bottom))] flex flex-col overflow-hidden border-4 border-amber-600 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-100 shadow-2xl relative">
         {/* Close button */}
         <button
           onClick={onClose}
@@ -31,17 +31,19 @@ const DriveInOverlay: React.FC<DriveInOverlayProps> = ({
           <X className="h-4 w-4" />
         </button>
 
-        <CardContent className="p-6">
-          <div className="text-center">
-            {/* Header */}
-            <div className="bg-gradient-to-r from-red-700 via-red-600 to-red-700 text-yellow-200 px-4 py-3 rounded-lg shadow-lg mb-4 border-2 border-yellow-400">
-              <div className="flex items-center justify-center gap-3">
-                <span className="text-3xl animate-pulse">🎬</span>
-                <span className="font-bold text-lg uppercase tracking-widest">Drive-In Theater</span>
-                <span className="text-3xl animate-pulse">🍿</span>
-              </div>
+        {/* Header */}
+        <div className="shrink-0 px-6 pt-6">
+          <div className="bg-gradient-to-r from-red-700 via-red-600 to-red-700 text-yellow-200 px-4 py-3 rounded-lg shadow-lg border-2 border-yellow-400">
+            <div className="flex items-center justify-center gap-3">
+              <span className="text-3xl animate-pulse">🎬</span>
+              <span className="font-bold text-lg uppercase tracking-widest">Drive-In Theater</span>
+              <span className="text-3xl animate-pulse">🍿</span>
             </div>
+          </div>
+        </div>
 
+        <CardContent className="p-6 pt-4 flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
+          <div className="text-center">
             {/* Theater name */}
             <h2 className="font-black text-2xl text-amber-900 leading-tight uppercase tracking-wide mb-4">
               {driveIn.name}
@@ -94,22 +96,24 @@ const DriveInOverlay: React.FC<DriveInOverlayProps> = ({
               </div>
             )}
 
-            {/* Website button */}
-            {driveIn.website && (
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  onWebsiteClick(driveIn.website!);
-                }}
-                className="bg-gradient-to-r from-red-600 to-red-700 text-yellow-200 px-8 py-4 rounded-lg text-lg font-bold uppercase tracking-wide shadow-lg border-2 border-yellow-400 hover:from-red-700 hover:to-red-800 hover:shadow-xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-3 w-full"
-              >
-                <ExternalLink className="h-5 w-5" />
-                Visit Theater Website
-              </button>
-            )}
           </div>
         </CardContent>
+        {/* Website button */}
+        {driveIn.website && (
+          <div className="shrink-0 border-t-2 border-yellow-400 bg-amber-50/90 p-4">
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onWebsiteClick(driveIn.website!);
+              }}
+              className="bg-gradient-to-r from-red-600 to-red-700 text-yellow-200 px-8 py-4 rounded-lg text-lg font-bold uppercase tracking-wide shadow-lg border-2 border-yellow-400 hover:from-red-700 hover:to-red-800 hover:shadow-xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-3 w-full"
+            >
+              <ExternalLink className="h-5 w-5" />
+              Visit Theater Website
+            </button>
+          </div>
+        )}
       </Card>
     </div>
   );

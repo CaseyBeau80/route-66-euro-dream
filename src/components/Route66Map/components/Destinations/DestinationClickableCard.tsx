@@ -97,6 +97,8 @@ const DestinationClickableCard: React.FC<DestinationClickableCardProps> = ({
       top = viewport.height - cardHeight - padding;
     }
 
+    top = Math.max(80, Math.min(top, viewport.height - 96));
+
     return { left, top, display: 'block' };
   }, [isVisible, position]);
 
@@ -111,16 +113,16 @@ const DestinationClickableCard: React.FC<DestinationClickableCardProps> = ({
 
   const cardContent = (
     <div
-      className="fixed pointer-events-auto z-[60000]"
+      className="fixed inset-x-3 top-[76px] bottom-[max(1rem,env(safe-area-inset-bottom))] flex items-center justify-center pointer-events-none md:right-auto md:bottom-auto md:left-[var(--map-card-left)] md:top-[var(--map-card-top)] md:block md:pointer-events-auto"
       style={{
-        left: `${cardPosition.left}px`,
-        top: `${cardPosition.top}px`,
+        '--map-card-left': `${cardPosition.left}px`,
+        '--map-card-top': `${cardPosition.top}px`,
         zIndex: 60000
-      }}
+      } as React.CSSProperties}
       data-card-id={cardId}
     >
       <Card 
-        className="w-80 border-2 border-blue-600 bg-white shadow-2xl"
+        className="pointer-events-auto w-full max-w-[360px] max-h-full flex flex-col overflow-hidden md:w-80 md:max-h-[calc(100dvh-6rem)] border-2 border-blue-600 bg-white shadow-2xl"
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
       >
@@ -138,7 +140,7 @@ const DestinationClickableCard: React.FC<DestinationClickableCardProps> = ({
         </button>
 
         {/* Header */}
-        <div className="bg-blue-600 text-white px-4 py-3">
+        <div className="shrink-0 bg-blue-600 text-white px-4 py-3">
           <div className="flex items-center gap-2">
             <Building2 className="h-5 w-5" />
             <span className="text-sm font-bold">Route 66 Destination</span>
@@ -148,7 +150,7 @@ const DestinationClickableCard: React.FC<DestinationClickableCardProps> = ({
           </div>
         </div>
         
-        <CardContent className="p-4 overflow-y-auto max-h-[calc(90vh-2rem)]">
+        <CardContent className="p-4 flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
           <div className="space-y-3">
             {/* City, State and Population Header */}
             <div className="text-center py-3 px-4">
@@ -181,17 +183,19 @@ const DestinationClickableCard: React.FC<DestinationClickableCardProps> = ({
               <WeatherTile destination={destination} />
             </TileContainer>
 
-            {/* Navigation button with minimum tap target */}
-            <button
-              onClick={handleNavigateToCity}
-              className="w-full bg-blue-600 text-white px-4 py-3 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 touch-manipulation"
-              style={{ minHeight: '44px' }}
-            >
-              <Navigation className="h-4 w-4" />
-              Explore {extractCityName(destination.name)}
-            </button>
           </div>
         </CardContent>
+        {/* Navigation button with minimum tap target */}
+        <div className="shrink-0 border-t border-blue-200 bg-white p-4">
+          <button
+            onClick={handleNavigateToCity}
+            className="w-full bg-blue-600 text-white px-4 py-3 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 touch-manipulation"
+            style={{ minHeight: '44px' }}
+          >
+            <Navigation className="h-4 w-4" />
+            Explore {extractCityName(destination.name)}
+          </button>
+        </div>
       </Card>
     </div>
   );

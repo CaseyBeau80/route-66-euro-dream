@@ -20,8 +20,8 @@ const RegularGemHoverCard: React.FC<RegularGemHoverCardProps> = ({
   
   return (
     <div 
-      className="w-80 rounded-lg overflow-hidden pointer-events-auto touch-manipulation border border-hidden-gem-border bg-hidden-gem-background shadow-hidden-gem"
-      style={{ 
+      className="pointer-events-auto w-full max-w-[360px] max-h-full flex flex-col overflow-hidden md:w-80 md:max-h-[calc(100dvh-6rem)] rounded-lg touch-manipulation border border-hidden-gem-border bg-hidden-gem-background shadow-hidden-gem"
+      style={{
         minHeight: '44px'
       }}
       onMouseEnter={onMouseEnter}
@@ -30,7 +30,7 @@ const RegularGemHoverCard: React.FC<RegularGemHoverCardProps> = ({
       onTouchEnd={(e) => e.stopPropagation()}
     >
       {/* Header */}
-      <div className="px-6 py-4 bg-hidden-gem-accent text-white">
+      <div className="shrink-0 px-6 py-4 bg-hidden-gem-accent text-white">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-7 h-7 rounded-full flex items-center justify-center shadow-sm bg-white">
@@ -49,7 +49,7 @@ const RegularGemHoverCard: React.FC<RegularGemHoverCardProps> = ({
         </div>
       </div>
       
-      <div className="p-6">
+      <div className="p-6 flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
         <div className="text-center">
           <h3 className="font-black text-xl leading-tight uppercase tracking-wide pb-3 mb-4 text-hidden-gem-text border-b-2 border-hidden-gem-border">
             {gem.title}
@@ -70,20 +70,22 @@ const RegularGemHoverCard: React.FC<RegularGemHoverCardProps> = ({
             </div>
           )}
           
-          {gem.website && (
-            <button
-              onClick={() => onWebsiteClick(gem.website!)}
-              className="px-6 py-3 rounded-lg text-sm font-bold uppercase tracking-wide shadow-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 w-full touch-manipulation bg-hidden-gem-accent text-white border border-hidden-gem-border hover:bg-hidden-gem-accent-hover hover:shadow-xl"
-              style={{ 
-                minHeight: '44px'
-              }}
-            >
-              <ExternalLink className="h-4 w-4" />
-              Learn More
-            </button>
-          )}
         </div>
       </div>
+      {gem.website && (
+        <div className="shrink-0 border-t border-hidden-gem-border bg-hidden-gem-background p-4">
+          <button
+            onClick={() => onWebsiteClick(gem.website!)}
+            className="px-6 py-3 rounded-lg text-sm font-bold uppercase tracking-wide shadow-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 w-full touch-manipulation bg-hidden-gem-accent text-white border border-hidden-gem-border hover:bg-hidden-gem-accent-hover hover:shadow-xl"
+            style={{
+              minHeight: '44px'
+            }}
+          >
+            <ExternalLink className="h-4 w-4" />
+            Learn More
+          </button>
+        </div>
+      )}
     </div>
   );
 };

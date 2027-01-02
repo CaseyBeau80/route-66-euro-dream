@@ -45,6 +45,9 @@ export const useCardPosition = ({
       top = viewport.height - cardHeight - padding;
     }
 
+    // Desktop cards stay below the fixed navigation and within the viewport.
+    top = Math.max(80, Math.min(top, viewport.height - 96));
+
     return { left, top, display: 'block' };
   }, [isVisible, position, cardWidth, cardHeight, topOffset, padding]);
 };
